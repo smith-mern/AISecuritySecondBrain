@@ -1,5 +1,9 @@
 # AI Security Second Brain
 
+<p align="center">
+  <img src=".github/assets/banner.svg" width="100%" alt="Pipeline diagram: raw/ (437 sources — PDFs, articles, ebooks) flows into Claude Code (reads each source in full, once, and reconciles it) and out to wiki/ (92 pages, 1,405 links between pages).">
+</p>
+
 An Obsidian vault for building durable expertise in AI and LLM security.
 
 Sources go into `raw/`. [Claude Code](https://claude.com/claude-code) reads them properly — in full, once — and turns them into interlinked pages you navigate in Obsidian, so knowledge **compounds instead of being re-read**. You curate and ask; Claude writes and cross-references.
