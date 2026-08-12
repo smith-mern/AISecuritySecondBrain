@@ -30,6 +30,9 @@ The product is pages a human reads. Every citation rule exists for one reason: s
 <!-- TODO(screenshot 3, optional): Obsidian local-graph pane on one page, showing its
      inbound/outbound wikilinks. Save as .github/assets/local-graph.png -->
 
+<!-- Uncomment each block once the matching PNG exists in .github/assets/.
+     Left commented so the front page never shows a broken-image icon.
+
 <p align="center">
   <img src=".github/assets/graph-view.png" width="100%" alt="Obsidian graph view of the vault: 92 pages in 12 visibly distinct clusters, connected by 1,405 wikilinks.">
   <br><em>Graph view — the clusters are real collections, and the links between them are the reconciliation work.</em>
@@ -39,6 +42,8 @@ The product is pages a human reads. Every citation rule exists for one reason: s
   <img src=".github/assets/sample-page.png" width="100%" alt="A sample wiki page: one-line summary, the sources it draws on, last-updated date, and inline citations naming the source file and page number for each claim.">
   <br><em>Every page: summary, sources, last updated — and every claim traceable to the document it came from.</em>
 </p>
+-->
+
 
 ---
 
