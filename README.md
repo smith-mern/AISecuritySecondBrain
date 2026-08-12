@@ -19,6 +19,11 @@ The product is pages a human reads. Every citation rule exists for one reason: s
 
 **~99,000 words · 92 pages · 12 collections · 437 sources · 1,405 links between pages**
 
+### 📖 [Browse the whole vault in your browser →](https://smith-mern.github.io/AISecuritySecondBrain/)
+
+No install, no clone. Full-text search and an interactive graph of all 1,405 links.
+Citations name files in `raw/`, which isn't published — clone the repo to check one against its source.
+
 <!-- TODO(screenshot 1): Obsidian graph view, whole vault, dark theme.
      Settings: Graph view → Display → uncheck "Text fade threshold" down so labels show;
      Filters → exclude path:raw to keep only wiki pages. Zoom so the 12 collection clusters
@@ -59,7 +64,9 @@ The value isn't summarising — a summary you could get anywhere. It's that each
 
 ## Reading it
 
-Open the folder in Obsidian and start at **[`wiki/index.md`](wiki/index.md)**. It holds the cross-collection findings and points at the handful of pages that carry the most weight between collections.
+Two ways in. **[Read it on the web](https://smith-mern.github.io/AISecuritySecondBrain/)** — every page, searchable, with the link graph navigable in the sidebar. Or open the folder in Obsidian and start at **[`wiki/index.md`](wiki/index.md)**. Either way that index holds the cross-collection findings and points at the handful of pages that carry the most weight between collections.
+
+The web version is generated from `wiki/` on every push. It's for reading and sharing; `raw/` stays out of it, so verifying a citation still means cloning the repo.
 
 Every page opens the same way: a one-line summary, the sources it draws on, and when it was last updated. Wikilinks are the navigation — follow them rather than reading top to bottom. Graph view is genuinely useful here; the clusters are real.
 
