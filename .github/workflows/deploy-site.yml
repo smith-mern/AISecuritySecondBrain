@@ -1,0 +1,114 @@
+name: Deploy site to GitHub Pages
+
+# Publishes wiki/ as a browsable site via Quartz v5.
+#
+# raw/ is NEVER copied into the build. It holds 437 third-party copyrighted
+# documents that ship with the repo so citations stay verifiable against the
+# exact source text — that is a very different thing from republishing them as
+# a public website. Only wiki/ (this project's original work) is deployed.
+#
+# Quartz is cloned at build time rather than vendored, so nothing from it lands
+# in this repo. QUARTZ_REF is pinned; bump it deliberately, not automatically.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wiki/**"
+      - "quartz.config.yaml"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+env:
+  QUARTZ_REF: v5.0.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vault
+        uses: actions/checkout@v4
+        with:
+          # Full history so Quartz can derive per-page dates from git.
+          fetch-depth: 0
+
+      - name: Clone Quartz
+        run: |
+          git clone --depth 1 --branch "$QUARTZ_REF" \
+            https://github.com/jackyzha0/quartz.git "$RUNNER_TEMP/quartz"
+          cp quartz.config.yaml "$RUNNER_TEMP/quartz/quartz.config.yaml"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-quartz-npm-${{ env.QUARTZ_REF }}
+          restore-keys: ${{ runner.os }}-quartz-npm-
+
+      - name: Cache Quartz plugins
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/quartz/.quartz/plugins
+          key: ${{ runner.os }}-quartz-plugins-${{ env.QUARTZ_REF }}
+          restore-keys: ${{ runner.os }}-quartz-plugins-
+
+      - name: Install dependencies
+        working-directory: ${{ runner.temp }}/quartz
+        run: npm ci
+
+      - name: Install Quartz plugins
+        working-directory: ${{ runner.temp }}/quartz
+        run: node ./quartz/bootstrap-cli.mjs plugin install
+
+      # Copies wiki/ and adds title + modified frontmatter from each page's H1
+      # and git history. wiki/ itself is read-only here.
+      - name: Stage content
+        run: ./.github/scripts/stage-content.sh wiki "$RUNNER_TEMP/content"
+
+      - name: Verify wiki/ was not modified
+        run: git diff --exit-code -- wiki/
+
+      - name: Build site
+        working-directory: ${{ runner.temp }}/quartz
+        run: |
+          node ./quartz/bootstrap-cli.mjs build \
+            -d "$RUNNER_TEMP/content" \
+            -o "$GITHUB_WORKSPACE/public"
+
+      - name: Fail if raw/ leaked into the build
+        run: |
+          if find public -ipath '*raw*' -print -quit | grep -q .; then
+            echo "::error::raw/ content found in build output — refusing to publish"
+            find public -ipath '*raw*' | head -20
+            exit 1
+          fi
+          echo "OK: no raw/ content in build output ($(find public -name '*.html' | wc -l) HTML pages)"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

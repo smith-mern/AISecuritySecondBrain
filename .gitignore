@@ -3,3 +3,7 @@
 .obsidian/workspace-mobile.json
 .obsidian/cache
 .serena/
+
+# Quartz build output
+public/
+.quartz/
