@@ -59,8 +59,12 @@ while IFS= read -r -d '' file; do
   # becomes the first prose it finds, which on the root index is the phrase
   # "Root index for the wiki. One entry per source collection in raw/" — internal
   # jargon and no hook. Every page already states a Summary; use that.
+  # Wikilinks are flattened to their display text: a description reaches humans as the
+  # og:description in a Slack/Google preview and machines as JSON-LD and llms.txt, and
+  # "[[memory-poisoning|T1]]" is noise in all of them.
   desc=$(grep -m1 '^\*\*Summary\*\*:' "$file" 2>/dev/null |
-    sed -e 's/^\*\*Summary\*\*: *//' -e 's/\*\*//g' -e 's/`//g' || true)
+    sed -e 's/^\*\*Summary\*\*: *//' -e 's/\*\*//g' -e 's/`//g' \
+      -e 's/\[\[[^]|]*|\([^]]*\)\]\]/\1/g' -e 's/\[\[\([^]]*\)\]\]/\1/g' || true)
 
   if [ "$rel" = "index.md" ]; then
     title="AI Security Second Brain"
