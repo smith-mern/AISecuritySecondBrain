@@ -16,6 +16,8 @@ on:
     paths:
       - "wiki/**"
       - "quartz.config.yaml"
+      - ".github/site/**"
+      - ".github/scripts/**"
       - ".github/workflows/deploy-site.yml"
   workflow_dispatch:
 
