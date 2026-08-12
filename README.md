@@ -4,6 +4,13 @@
   <img src=".github/assets/banner.svg" width="100%" alt="Pipeline diagram: raw/ (437 sources — PDFs, articles, ebooks) flows into Claude Code (reads each source in full, once, and reconciles it) and out to wiki/ (92 pages, 1,405 links between pages).">
 </p>
 
+<p align="center">
+  <a href="https://github.com/smith-mern/AISecuritySecondBrain/stargazers"><img src="https://img.shields.io/github/stars/smith-mern/AISecuritySecondBrain?style=flat-square&label=stars" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/pages-92-blue?style=flat-square" alt="92 wiki pages">
+  <img src="https://img.shields.io/badge/sources-437-blue?style=flat-square" alt="437 sources">
+  <img src="https://img.shields.io/badge/every%20claim-cited-brightgreen?style=flat-square" alt="Every claim cited">
+</p>
+
 An Obsidian vault for building durable expertise in AI and LLM security.
 
 Sources go into `raw/`. [Claude Code](https://claude.com/claude-code) reads them properly — in full, once — and turns them into interlinked pages you navigate in Obsidian, so knowledge **compounds instead of being re-read**. You curate and ask; Claude writes and cross-references.
@@ -11,6 +18,27 @@ Sources go into `raw/`. [Claude Code](https://claude.com/claude-code) reads them
 The product is pages a human reads. Every citation rule exists for one reason: so you can trust a claim when you act on it.
 
 **~99,000 words · 92 pages · 12 collections · 437 sources · 1,405 links between pages**
+
+<!-- TODO(screenshot 1): Obsidian graph view, whole vault, dark theme.
+     Settings: Graph view → Display → uncheck "Text fade threshold" down so labels show;
+     Filters → exclude path:raw to keep only wiki pages. Zoom so the 12 collection clusters
+     are visibly separate. Export at ~1600px wide, save as .github/assets/graph-view.png -->
+<!-- TODO(screenshot 2): a single page in reading mode showing the citation discipline.
+     Good candidate: wiki/mitigations-wiki/index.md or a page with an inline "(source: ...)"
+     citation and a stated contradiction visible in the same screen. Include the left
+     sidebar so the folder structure reads. Save as .github/assets/sample-page.png -->
+<!-- TODO(screenshot 3, optional): Obsidian local-graph pane on one page, showing its
+     inbound/outbound wikilinks. Save as .github/assets/local-graph.png -->
+
+<p align="center">
+  <img src=".github/assets/graph-view.png" width="100%" alt="Obsidian graph view of the vault: 92 pages in 12 visibly distinct clusters, connected by 1,405 wikilinks.">
+  <br><em>Graph view — the clusters are real collections, and the links between them are the reconciliation work.</em>
+</p>
+
+<p align="center">
+  <img src=".github/assets/sample-page.png" width="100%" alt="A sample wiki page: one-line summary, the sources it draws on, last-updated date, and inline citations naming the source file and page number for each claim.">
+  <br><em>Every page: summary, sources, last updated — and every claim traceable to the document it came from.</em>
+</p>
 
 ---
 
@@ -100,7 +128,7 @@ Ask for a **lint** and Claude checks a collection for contradictions between pag
 This is an open source project. Clone it, open it in Obsidian, use it however it's useful to you. **Contributions are welcome** and I'll review and merge good ones.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/smith-mern/AISecuritySecondBrain.git
 ```
 
 Then open the folder as an Obsidian vault. Nothing to install or build.
@@ -144,6 +172,14 @@ Practically, for anyone cloning or forking:
 - If you redistribute a fork *with* `raw/`, you're making the same call this repo made about someone else's material. Consider shipping `wiki/` alone, or `raw/` reduced to a list of source URLs.
 
 > **Licence: not yet chosen.** For a knowledge base, content licences fit better than software ones — **CC BY-SA 4.0** is the natural default and keeps derivatives open. Until a `LICENSE` file exists, treat `wiki/` as "ask first, credit always". A licence on `wiki/` cannot and does not extend to `raw/`.
+
+## Star history
+
+If the vault is useful to you, a star helps other people find it.
+
+<a href="https://star-history.com/#smith-mern/AISecuritySecondBrain&Date">
+  <img src="https://api.star-history.com/svg?repos=smith-mern/AISecuritySecondBrain&type=Date" width="600" alt="Star history chart for smith-mern/AISecuritySecondBrain">
+</a>
 
 ## Requirements
 
