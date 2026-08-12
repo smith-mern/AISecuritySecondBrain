@@ -251,6 +251,12 @@ for (const htmlFile of walk(outDir, ".html")) {
   if (!/<link[^>]+rel=["']canonical["']/i.test(html)) {
     add.push(`<link rel="canonical" href="${url}">`)
   }
+  // Quartz emits index.xml but never links it, so nothing can autodiscover the feed.
+  if (!/<link[^>]+type=["']application\/rss\+xml["']/i.test(html)) {
+    add.push(
+      `<link rel="alternate" type="application/rss+xml" title="${root?.title ?? ""}" href="${ORIGIN}/index.xml">`,
+    )
+  }
   const ld = jsonLd(page, url)
   if (ld && !html.includes('type="application/ld+json"')) {
     add.push(`<script type="application/ld+json">${ld.replace(/</g, "\\u003c")}</script>`)
