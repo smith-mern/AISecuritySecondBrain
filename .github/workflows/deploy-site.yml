@@ -90,6 +90,14 @@ jobs:
             -d "$RUNNER_TEMP/content" \
             -o "$GITHUB_WORKSPACE/public"
 
+      # Quartz is cloned, not vendored, so there is no Head.tsx here to customise.
+      # This rewrites the built HTML instead and emits llms.txt / llms-full.txt /
+      # robots.txt alongside it.
+      - name: Add machine-readable layer (llms.txt, robots.txt, canonical, JSON-LD)
+        run: |
+          node ./.github/scripts/postbuild-seo.mjs \
+            "$RUNNER_TEMP/content" "$GITHUB_WORKSPACE/public" quartz.config.yaml
+
       - name: Fail if raw/ leaked into the build
         run: |
           if find public -ipath '*raw*' -print -quit | grep -q .; then
